@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>عيدكم مبارك ✨</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <!-- Particles -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: #000;
+      color: white;
+      min-height: 100vh;
+    }
+
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, rgba(0,0,0,.75), rgba(0,0,0,.98));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      flex-direction: column;
+      gap: 18px;
+      color: white;
+      font-size: 1.1rem;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .progress-line {
+      width: 320px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(255,255,255,.12);
+    }
+
+    .progress-line span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #ff00c8, #ffd700);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    #tsparticles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background-color: #000;
+      background-image:
+        linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.75)),
+        url('your-photo.png');
+      background-position: center top;
+      background-size: cover;
+      background-repeat: no-repeat;
+      animation: heroZoom 18s infinite alternate ease-in-out;
+      filter: saturate(1.06) contrast(1.05);
+    }
+
+    @keyframes heroZoom {
+      from {
+        background-size: 102% auto;
+      }
+
+      to {
+        background-size: 110% auto;
+      }
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+
+      background:
+        linear-gradient(to top,
+          rgba(0, 0, 0, .92),
+          rgba(0, 0, 0, .25)),
+
+        radial-gradient(circle at top,
+          rgba(255, 0, 128, .20),
+          transparent 40%);
+
+      z-index: 2;
+    }
+
+    .content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .title {
+      font-size: 5rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+
+      text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ff00c8,
+        0 0 40px #ff00c8;
+
+      animation: floating 4s infinite ease-in-out;
+      transition: .5s;
+    }
+
+    .subtitle {
+      font-size: 1.8rem;
+      margin-bottom: 35px;
+      opacity: .95;
+      animation: fade 3s infinite;
+    }
+
+    @keyframes floating {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    @keyframes fade {
+      0% {
+        opacity: .3;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: .3;
+      }
+    }
+
+    .glass-card {
+      width: 420px;
+      max-width: 95%;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 30px;
+      padding: 32px;
+      box-shadow:
+        0 0 30px rgba(255, 255, 255, .12),
+        0 0 90px rgba(255, 0, 200, .12);
+      animation: showUp 1.5s ease;
+    }
+
+    .service-section {
+      padding: 70px 20px 120px;
+      background: linear-gradient(180deg, rgba(0,0,0,.9), rgba(20,12,60,.98));
+    }
+
+    .service-card {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      box-shadow: 0 0 40px rgba(255, 255, 255, .08);
+      backdrop-filter: blur(20px);
+      color: #fdfdfd;
+    }
+
+    .service-card h2 {
+      margin-bottom: 18px;
+      font-size: 2.2rem;
+    }
+
+    .service-card p {
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      opacity: .95;
+    }
+
+    .service-card ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .service-card li {
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: inset 0 0 15px rgba(255,255,255,.05);
+    }
+
+    @keyframes showUp {
+      from {
+        opacity: 0;
+        transform: translateY(80px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .glass-card h2 {
+      margin-bottom: 20px;
+      font-size: 1.7rem;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+
+      width: 100%;
+      padding: 16px;
+      border: none;
+      outline: none;
+      border-radius: 18px;
+
+      background: rgba(255, 255, 255, .12);
+
+      color: white;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: none;
+      height: 180px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #ddd;
+    }
+
+    .send-btn {
+
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 18px;
+
+      background:
+        linear-gradient(45deg,
+          #ff0080,
+          #7928ca);
+
+      color: white;
+
+      font-size: 1.1rem;
+      font-weight: bold;
+
+      cursor: pointer;
+      transition: .4s;
+    }
+
+    .send-btn:hover {
+
+      transform: scale(1.05);
+
+      box-shadow:
+        0 0 20px #ff0080,
+        0 0 50px #7928ca;
+
+    }
+
+    /* bubbles */
+
+    .bubble {
+      position: absolute;
+      bottom: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .16);
+      animation: bubbleWave 10s infinite ease-in-out alternate;
+      z-index: 2;
+      mix-blend-mode: screen;
+      filter: blur(1px);
+    }
+
+    @keyframes bubbleWave {
+      0% {
+        transform: translateY(0) translateX(0) scale(1);
+      }
+      35% {
+        transform: translateY(-30vh) translateX(4vw) scale(1.05);
+      }
+      65% {
+        transform: translateY(-18vh) translateX(-6vw) scale(1.02);
+      }
+      100% {
+        transform: translateY(8vh) translateX(2vw) scale(1);
+      }
+    }
+
+    /* balloons */
+
+    .balloon {
+      position: absolute;
+      bottom: -200px;
+      font-size: 55px;
+      z-index: 2;
+      animation: floatBalloon 14s infinite ease-in-out;
+      opacity: .95;
+    }
+
+    @keyframes floatBalloon {
+      0% {
+        transform: translateY(0) rotate(-5deg);
+      }
+      25% {
+        transform: translateY(-40vh) rotate(5deg) translateX(2vw);
+      }
+      50% {
+        transform: translateY(-90vh) rotate(10deg) translateX(-4vw);
+      }
+      75% {
+        transform: translateY(-60vh) rotate(-3deg) translateX(3vw);
+      }
+      100% {
+        transform: translateY(-15vh) rotate(-5deg);
+      }
+    }
+
+    .message {
+      font-size: 1.15rem;
+      margin-top: 10px;
+      opacity: .95;
+      line-height: 1.6;
+      max-width: 780px;
+    }
+
+    .message-card {
+      margin-bottom: 20px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .08);
+      color: #f8f8f8;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    @media(max-width:768px) {
+
+      .title {
+        font-size: 2.7rem;
+      }
+
+      .subtitle,
+      .message {
+        font-size: 1.1rem;
+      }
+
+      .glass-card {
+        width: 95%;
+        padding: 22px;
+      }
+
+      .service-card {
+        padding: 24px;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="preloader" id="preloader">
+    <div>جارٍ تحميل الاحتفال... لحظة كده وبعدين العيد يبدأ 🎉</div>
+    <div class="progress-line"><span id="preloaderBar"></span></div>
+    <div>حرك الصفحة وقفز مع الفقاعات بعد التحميل.</div>
+  </div>
+
+  <div class="hero">
+
+    <!-- overlay -->
+    <div class="overlay"></div>
+
+    <!-- balloons -->
+    <div class="balloon" style="left:6%; animation-duration:12s;">🎈</div>
+    <div class="balloon" style="left:18%; animation-duration:14s;">🎉</div>
+    <div class="balloon" style="left:32%; animation-duration:16s;">✨</div>
+    <div class="balloon" style="left:46%; animation-duration:15s;">🎈</div>
+    <div class="balloon" style="left:60%; animation-duration:13s;">🌙</div>
+    <div class="balloon" style="left:74%; animation-duration:17s;">🎉</div>
+    <div class="balloon" style="left:88%; animation-duration:19s;">✨</div>
+
+    <!-- bubbles -->
+    <div id="bubbles"></div>
+
+    <!-- content -->
+    <div class="content">
+
+      <h1 class="title" id="changingText">
+        كل سنة وأنتم طيبين ❤️
+      </h1>
+
+      <p class="subtitle">
+        عيد سعيد علينا وعلى كل أحبابنا ✨🌙
+      </p>
+
+      <p class="message">
+        عيد مبارك يا جماعة، ربنا يجعل أيامنا كلها فرحة وسعادة، ويبعد عنا كل هم.
+      </p>
+
+      <!-- form -->
+      <div class="glass-card">
+
+        <div class="message-card">
+         كل سنة وإحنا طيبين، وأيامنا مليانة فرحة وراحة بال.
+وجودكم في حياتنا نعمة، وكل كلمة وتهنئة منكم لها طعم مختلف يخلّي العيد أجمل وأدفى.
+نسأل الله أن يعيد عليكم الأيام بالخير والسعادة، وأن تبقى قلوبكم دائمًا مليانة حب وطمأنينة.
+عيدكم مبارك، وعساكم من عواده أنتم وأحبابكم بكل خير وفرح. 🌙✨
+
+        </div>
+
+        <h2>ابعت تهنئة 💌</h2>
+
+        <form>
+
+          <div class="input-group">
+            <input type="text" placeholder="اكتب اسمكم">
+          </div>
+
+          <div class="input-group">
+            <textarea id="messageInput" placeholder="اكتبوا رسالة التهنئة"></textarea>
+          </div>
+
+          <div class="whatsapp-note">
+           كل سنة وإحنا طيبين، وأيامنا كلها فرحة وسعادة 🤍✨
+تهانيكم دايمًا لها طعم مختلف يخلّي العيد أجمل وأقرب للقلب.🎉📩
+عيد سعيد عليكم وعلى كل أحبابكم، وعساكم من عواده بكل خير 🌙
+
+          </div>
+
+          <button class="send-btn" type="button" onclick="sendToWhatsapp()">
+            إرسال على واتساب 💬
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <section class="service-section" id="service">
+    <div class="service-card">
+      <h2>أجمل تهاني العيد</h2>
+      <p>يا رب العيد ده يكون كله فرحة وبركة علينا، وتتحقق كل الأمنيات، وتزداد علينا نعمة وصحة وسعادة.</p>
+      <p>عيد مبارك علينا وعلى أحبابنا، يا رب تجعل أيامنا كلها أفراح، والعيد دايمًا ينور حياتنا، وكل سنة وإحنا طيبين.</p>
+      <ul>
+        <li>ردوا علينا بالدعاء والأمنيات الحلوة.</li>
+        <li>اكتبوا تهنئة تطير قلوب الناس فرح.</li>
+        <li>ربنا يرزقنا عيد أحلى وأجمل كل سنة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <script>
+
+    // changing text
+
+    const texts = [
+      "كل سنة وإحنا طيبين ❤️",
+      "عيدنا مبارك 🌙",
+      "أيامنا كلها فرحة ✨",
+      "ربنا يعيده علينا بالخير 🎉",
+      "عيد سعيد علينا وعلى أحبابنا 💖",
+      "الفرحة والسعادة لينا دايمًا 😍",
+      "أجمل تهاني العيد 🌸",
+      "نعيش فرحة العيد بكل حب ❤️",
+      "كل لحظة فيها ضحكة وسعادة 💫",
+      "عيد مبارك وأجمل الأماني لينا 🌟",
+      "ابتهج بالعيد وخلي قلبك يتهنى 💛"
+    ];
+
+    let index = 0;
+
+    const changingText = document.getElementById("changingText");
+
+    setInterval(() => {
+      index++;
+
+      if (index >= texts.length) {
+        index = 0;
+      }
+
+      changingText.style.opacity = 0;
+
+      setTimeout(() => {
+        changingText.innerHTML = texts[index];
+        changingText.style.opacity = 1;
+      }, 300);
+    }, 2200);
+
+    // preloader
+
+    const preloader = document.getElementById("preloader");
+    const preloaderBar = document.getElementById("preloaderBar");
+
+    function sendToWhatsapp() {
+      const name = document.querySelector('input[placeholder="اكتب اسمكم"]').value.trim();
+      const message = document.getElementById('messageInput').value.trim();
+      const number = '201274664643';
+      const text = encodeURIComponent(`الاسم: ${name || 'غير محددين'}\nالتهنئة: ${message || 'كل سنة وإحنا طيبين'}`);
+      const url = `https://wa.me/${number}?text=${text}`;
+      window.open(url, '_blank');
+    }
+
+    function startPreloader() {
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 12) + 10;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(interval);
+          setTimeout(() => {
+            preloaderBar.style.width = progress + "%";
+            finishPreloader();
+          }, 250);
+        } else {
+          preloaderBar.style.width = progress + "%";
+        }
+      }, 250);
+    }
+
+    function finishPreloader() {
+      preloader.style.opacity = 0;
+      preloader.style.pointerEvents = "none";
+      setTimeout(() => {
+        preloader.style.display = "none";
+      }, 500);
+    }
+
+    window.addEventListener("load", () => {
+      startPreloader();
+    });
+
+    // bubbles
+
+    const bubbles = document.getElementById("bubbles");
+
+    for (let i = 0; i < 80; i++) {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble");
+
+      const size = Math.random() * 50 + 18;
+      bubble.style.width = size + "px";
+      bubble.style.height = size + "px";
+      bubble.style.left = Math.random() * 100 + "%";
+      bubble.style.animationDuration = (Math.random() * 12 + 6) + "s";
+      bubble.style.opacity = 0.25 + Math.random() * 0.55;
+      bubble.style.background =
+        `rgba(255, 255, 255, ${0.12 + Math.random() * 0.22})`;
+      bubble.style.boxShadow =
+        "0 0 20px rgba(255, 255, 255, 0.16)";
+      bubble.style.animationDelay = (Math.random() * 4) + "s";
+      bubble.style.animationTimingFunction = "cubic-bezier(0.34, 1.56, 0.64, 1)";
+
+      bubbles.appendChild(bubble);
+    }
+
+    // particles
+
+    tsParticles.load("tsparticles", {
+
+      particles: {
+
+        number: {
+          value: 70
+        },
+
+        color: {
+          value: [
+            "#ffffff",
+            "#ff00c8",
+            "#ffd700"
+          ]
+        },
+
+        shape: {
+          type: "circle"
+        },
+
+        opacity: {
+          value: 0.5
+        },
+
+        size: {
+          value: {
+            min: 1,
+            max: 4
+          }
+        },
+
+        move: {
+          enable: true,
+          speed: 1
+        }
+
+      },
+
+      background: {
+        color: "transparent"
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
